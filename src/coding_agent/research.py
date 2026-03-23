@@ -135,10 +135,10 @@ def build_research_worker_agent(config: AgentConfig) -> Agent[AgentDeps, str]:
     def grep_code(
         ctx: RunContext[AgentDeps],
         pattern: str,
-        path_glob: str | None = None,
+        glob: str | None = None,
         case_sensitive: bool = False,
     ) -> str:
-        return ctx.deps.tools.grep_code(pattern=pattern, path_glob=path_glob, case_sensitive=case_sensitive)
+        return ctx.deps.tools.grep_code(pattern=pattern, glob=glob, case_sensitive=case_sensitive)
 
     @agent.tool
     def web_search(ctx: RunContext[AgentDeps], query: str, max_results: int = 5) -> str:

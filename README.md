@@ -65,8 +65,11 @@ uv run grok-cli --prompt "summarize this repository"
 - research-style prompts can automatically fan out into parallel read-only subagents when the planner finds independent tasks
 - `edit_file` and `run_shell` now require human approval with `yes`, `yes for this folder`, or `no`
 - choosing `yes for this folder` stores an exact-call approval in a workspace `.grok` file
-- the interactive CLI supports `/`, `/help`, `/compact`, `/reset`, and `/exit`
+- the interactive CLI supports `/`, `/help`, `/checkpoint`, `/checkpoints`, `/revert`, `/compact`, `/reset`, and `/exit`
 - after `/compact`, the CLI keeps a summary plus the last 4 messages and drops older history from the live context
+- the CLI now creates in-memory checkpoints before each user turn, plus before `/compact` and `/reset`
+- `/revert` restores the most recent checkpoint, including file changes made through `write_file` and `edit_file`
+- shell commands are marked as non-fully-reversible, so `/revert` warns if `run_shell` may have left extra side effects behind
 - with `prompt_toolkit` installed, typing `/` shows a live slash-command dropdown in the terminal
 - tool calls show truncated params inline, and `Ctrl+O` reveals the latest tool's full params inline under that tool call
 - this first version does not yet implement LSP or patch application
